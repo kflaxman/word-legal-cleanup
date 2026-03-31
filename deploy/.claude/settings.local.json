@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(export:*)",
+      "Bash(cargo check:*)",
+      "Bash(JAVA_HOME=\"C:/Program Files/Java/jdk-21\" :/abisoft/apache-maven-3.9.12/bin/mvn package:*)"
+    ]
+  }
+}

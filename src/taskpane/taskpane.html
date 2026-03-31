@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Legal Text Cleanup</title>
+    <link rel="stylesheet" href="https://static2.sharepointonline.com/files/fabric/office-ui-fabric-core/11.0.0/css/fabric.min.css"/>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            padding: 15px;
+            font-size: 13px;
+        }
+        h1 { font-size: 18px; margin-bottom: 15px; }
+        h2 { font-size: 14px; margin: 15px 0 8px 0; color: #0078d4; }
+        .checkbox-group { margin-left: 10px; }
+        .checkbox-item { margin: 5px 0; }
+        .checkbox-item label { cursor: pointer; }
+        button {
+            margin: 20px 0 10px 0;
+            padding: 10px 20px;
+            background: #0078d4;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover { background: #005a9e; }
+        #status { margin-top: 10px; font-style: italic; }
+        .select-links { font-size: 11px; margin-bottom: 5px; }
+        .select-links a { color: #0078d4; cursor: pointer; margin-right: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Legal Text Cleanup</h1>
+
+    <div class="select-links">
+        <a id="select-all">Select All</a>
+        <a id="select-none">Select None</a>
+    </div>
+
+    <h2>Spacing</h2>
+    <div class="checkbox-group">
+        <div class="checkbox-item"><label><input type="checkbox" id="doubleSpaces" checked> Double spaces → single space</label></div>
+        <div class="checkbox-item"><label><input type="checkbox" id="spaceBeforePeriod" checked> Remove space before periods</label></div>
+        <div class="checkbox-item"><label><input type="checkbox" id="spaceBeforeComma" checked> Remove space before commas</label></div>
+        <div class="checkbox-item"><label><input type="checkbox" id="spaceBeforeSemicolon" checked> Remove space before semicolons</label></div>
+        <div class="checkbox-item"><label><input type="checkbox" id="spaceBeforeColon" checked> Remove space before colons</label></div>
+        <div class="checkbox-item"><label><input type="checkbox" id="leadingSpaces" checked> Remove spaces at start of paragraphs</label></div>
+    </div>
+
+    <h2>Non-Breaking Spaces</h2>
+    <div class="checkbox-group">
+        <div class="checkbox-item"><label><input type="checkbox" id="nbspSection" checked> § and §§ (section symbols)</label></div>
+        <div class="checkbox-item"><label><input type="checkbox" id="nbspPilcrow" checked> ¶ (paragraph symbol)</label></div>
+        <div class="checkbox-item"><label><input type="checkbox" id="nbspVersus" checked> v. (case names)</label></div>
+        <div class="checkbox-item"><label><input type="checkbox" id="nbspNumber" checked> No. (case numbers)</label></div>
+        <div class="checkbox-item"><label><input type="checkbox" id="nbspPages" checked> p. and pp. (page refs)</label></div>
+        <div class="checkbox-item"><label><input type="checkbox" id="nbspReporters" checked> Reporters (F.4th, F.3d, Ill. 2d, etc.)</label></div>
+        <div class="checkbox-item"><label><input type="checkbox" id="nbspHonorifics" checked> Honorifics (Mr., Ms., Dr., Hon., etc.)</label></div>
+    </div>
+
+    <h2>Dashes</h2>
+    <div class="checkbox-group">
+        <div class="checkbox-item"><label><input type="checkbox" id="doubleHyphen" checked> -- → em dash (—)</label></div>
+        <div class="checkbox-item"><label><input type="checkbox" id="spacedHyphen" checked> " - " → em dash (—)</label></div>
+        <div class="checkbox-item"><label><input type="checkbox" id="numberRange" checked> Number ranges: 12-13 → 12–13 (en dash)</label></div>
+    </div>
+
+    <h2>Punctuation Typos</h2>
+    <div class="checkbox-group">
+        <div class="checkbox-item"><label><input type="checkbox" id="doublePeriods" checked> Double periods (..)</label></div>
+        <div class="checkbox-item"><label><input type="checkbox" id="periodComma" checked> Period-comma (.,)</label></div>
+        <div class="checkbox-item"><label><input type="checkbox" id="commaPeriod" checked> Comma-period (,.)</label></div>
+        <div class="checkbox-item"><label><input type="checkbox" id="doubleCommas" checked> Double commas (,,)</label></div>
+        <div class="checkbox-item"><label><input type="checkbox" id="repeatedWords" checked> Repeated words (the the → the)</label></div>
+    </div>
+
+    <h2>Symbols</h2>
+    <div class="checkbox-group">
+        <div class="checkbox-item"><label><input type="checkbox" id="copyright"> (c) → ©</label></div>
+        <div class="checkbox-item"><label><input type="checkbox" id="registered"> (r) → ®</label></div>
+        <div class="checkbox-item"><label><input type="checkbox" id="trademark"> (tm) → ™</label></div>
+        <div class="checkbox-item"><label><input type="checkbox" id="ellipsis"> ... → …</label></div>
+    </div>
+
+    <h2>Paste Cleanup</h2>
+    <div class="checkbox-group">
+        <div class="checkbox-item"><label><input type="checkbox" id="smartQuotes" checked> Straight quotes → curly quotes (" " → \u201C \u201D, ' ' → \u2018 \u2019)</label></div>
+        <div class="checkbox-item"><label><input type="checkbox" id="fontColorBlack" checked> Reset all font color to black</label></div>
+        <div class="checkbox-item"><label><input type="checkbox" id="removeHyperlinks" checked> Remove hyperlinks (keep text)</label></div>
+        <div class="checkbox-item"><label><input type="checkbox" id="removeUnderline" checked> Remove all underline formatting</label></div>
+    </div>
+
+    <button id="cleanup-btn">Clean Document</button>
+    <div id="status"></div>
+
+    <hr style="margin: 20px 0;">
+    <h2>Pleading Paper</h2>
+    <p style="font-size: 12px; color: #666;">Formats the document as legal pleading paper with line numbers and vertical margin lines.</p>
+    <div class="checkbox-group" style="margin-bottom: 10px;">
+        <div class="checkbox-item"><label><input type="number" id="pleadingLines" value="17" min="1" max="32" style="width: 50px;"> Lines per page</label></div>
+        <div class="checkbox-item"><label><input type="text" id="pleadingFontName" value="Century Expanded LT Std" style="width: 160px;"> Font name</label></div>
+        <div class="checkbox-item"><label><input type="text" id="pleadingFontSize" value="13" style="width: 40px;"> Font size (pt)</label></div>
+        <div class="checkbox-item"><label><input type="checkbox" id="pleadingDoubleSpace"> Double-space all paragraphs</label></div>
+    </div>
+    <details style="margin: 8px 0;">
+        <summary style="cursor: pointer; font-size: 12px; color: #0078d4;">Line placement...</summary>
+        <div class="checkbox-group" style="margin-top: 5px;">
+            <div class="checkbox-item"><label><input type="text" id="pleadingNumPos" value="72" style="width: 40px;"> Number position from left edge (points)</label></div>
+            <div class="checkbox-item"><label><input type="text" id="pleadingLineOffset" value="12" style="width: 40px;"> Left lines offset from numbers (points)</label></div>
+            <div class="checkbox-item"><label><input type="text" id="pleadingLineGap" value="2" style="width: 40px;"> Gap between left lines (points)</label></div>
+            <div class="checkbox-item"><label><input type="text" id="pleadingRightPos" value="60" style="width: 40px;"> Right line from right edge (points)</label></div>
+            <div class="checkbox-item"><label><input type="text" id="pleadingLineWeight" value="1.0" style="width: 40px;"> Line weight (points)</label></div>
+        </div>
+    </details>
+    <button id="pleading-btn" style="background: #107c10;">Apply Pleading Paper</button>
+    <div id="pleading-status" style="margin-top: 10px; font-style: italic;"></div>
+
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+    <script src="taskpane.js"></script>
+</body>
+</html>
